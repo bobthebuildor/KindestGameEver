@@ -1,0 +1,245 @@
+[gd_scene format=4 uid="uid://glmhjb05wvis"]
+
+[ext_resource type="Script" uid="uid://1brh3svo4g28" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://d0maq4dmkb0vu" path="res://icon.svg" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cxnqh8i0ow8i5" path="res://scenes/player.tscn" id="3_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://c68fgj24qws86" path="res://music.mp3" id="4_jyhfs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w2twt"]
+texture = ExtResource("2_jyhfs")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_und3l"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_w2twt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu3yx"]
+size = Vector2(3000, 64)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nj241"]
+bg_color = Color(0.9843137, 0.9529412, 0.89411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.8117647, 0.7019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4l27y"]
+bg_color = Color(0.9843137, 0.9529412, 0.89411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.8117647, 0.7019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhfhj"]
+bg_color = Color(0.844564, 0.81740993, 0.76649606, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.8117647, 0.7019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmnss"]
+bg_color = Color(0.9259815, 0.8963698, 0.8408478, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.8117647, 0.7019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Gradient" id="Gradient_sugp2"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sugp2"]
+gradient = SubResource("Gradient_sugp2")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sugp2"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 10, 1)
+direction = Vector3(0, 1, 0)
+spread = 5.0
+initial_velocity_min = 60.0
+initial_velocity_max = 110.0
+gravity = Vector3(0, 15, 0)
+scale_min = 0.39999998
+color = Color(0.9490196, 0.96862745, 1, 0.8)
+
+[sub_resource type="Gradient" id="Gradient_jyhfs"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.6580311, 1)
+colors = PackedColorArray(0.05882353, 0.09019608, 0.16470589, 0.24313726, 0.18039216, 0.6117647, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jyhfs"]
+gradient = SubResource("Gradient_jyhfs")
+fill = 1
+fill_from = Vector2(0.5, 0.75)
+fill_to = Vector2(0.5, -0.2)
+
+[node name="Main" type="Node" unique_id=1866519164]
+script = ExtResource("1_sugp2")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1050916530]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=410394458]
+visible = false
+modulate = Color(0.41568628, 1, 1, 1)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAAAAAkAAAABAAAAAAABAAkAAAABAAAAAAACAAkAAAABAAAAAAADAAkAAAABAAAAAAAEAAkAAAABAAAAAAAFAAkAAAABAAAAAAAGAAkAAAABAAAAAAAHAAkAAAABAAAAAAAIAAkAAAABAAAAAAAJAAkAAAABAAAAAAAKAAkAAAABAAAAAAALAAkAAAABAAAAAAAMAAkAAAABAAAAAAANAAkAAAABAAAAAAAOAAkAAAABAAAAAAAPAAkAAAABAAAAAAAQAAkAAAABAAAAAAARAAkAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_und3l")
+
+[node name="BottomSnow" type="ColorRect" parent="Parallax2D" unique_id=1188766130]
+z_index = 1
+offset_top = 576.0
+offset_right = 1152.0
+offset_bottom = 640.0
+color = Color(0.93333334, 0.9529412, 0.9764706, 1)
+
+[node name="TopSnow" type="ColorRect" parent="Parallax2D" unique_id=1785275937]
+visible = false
+offset_right = 1152.0
+offset_bottom = 64.0
+color = Color(1, 1, 1, 0)
+
+[node name="Player" parent="." unique_id=179566278 instance=ExtResource("3_tbgi4")]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1278353108]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=1991663524]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_pu3yx")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=1094501233]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_pu3yx")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1730277382]
+
+[node name="MessageLabel" type="Label" parent="UI" unique_id=397517533]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "press space to jump!
+compliments fetched from #kindestgameever!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="UI" unique_id=387553295]
+custom_minimum_size = Vector2(175, 100)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nj241")
+
+[node name="ScoreLabel" type="Label" parent="UI/Panel" unique_id=820910762]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -33.5
+offset_right = 13.5
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.20784314, 0.15686275, 0.17254902, 1)
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1545304981]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -53.0
+offset_right = 89.0
+grow_vertical = 0
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Button" type="Button" parent="UI/MarginContainer" unique_id=62964905]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.20784314, 0.15686275, 0.17254902, 1)
+theme_override_colors/font_focus_color = Color(0.20794013, 0.15769066, 0.17315204, 1)
+theme_override_colors/font_pressed_color = Color(0.20036049, 0.15083143, 0.16607115, 1)
+theme_override_colors/font_hover_color = Color(0.20784314, 0.15686275, 0.17254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_4l27y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hhfhj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qmnss")
+text = "Mute"
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1313372208]
+z_index = 1
+scroll_scale = Vector2(1, 0)
+repeat_size = Vector2(1200, 0)
+repeat_times = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Parallax2D2" unique_id=1800229760]
+position = Vector2(600, -20)
+amount = 100
+texture = SubResource("GradientTexture2D_sugp2")
+lifetime = 7.0
+preprocess = 7.0
+visibility_rect = Rect2(-650, -20, 1300, 650)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_sugp2")
+
+[node name="GlowCanvasLayer" type="CanvasLayer" parent="." unique_id=625135843]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="GlowCanvasLayer" unique_id=1669096731]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_jyhfs")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1553494828]
+stream = ExtResource("4_jyhfs")
+bus = &"Music"
+
+[connection signal="pressed" from="UI/MarginContainer/Button" to="." method="_on_button_pressed"]

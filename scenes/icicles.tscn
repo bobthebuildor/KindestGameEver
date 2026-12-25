@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://dswqndbcyapkt"]
+
+[ext_resource type="Script" uid="uid://qj6lyq0e0ape" path="res://scripts/icicles.gd" id="1_nj241"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhhpc"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="Shader" id="Shader_nj241"]
+code = "shader_type canvas_item;
+
+uniform vec4 color_stripe_a : source_color = vec4(0.76, 0.22, 0.24, 1.0);
+uniform vec4 color_stripe_b : source_color = vec4(0.18, 0.31, 0.50, 1.0);
+uniform vec4 color_cream    : source_color = vec4(0.98, 0.95, 0.89, 1.0);
+uniform float stripe_width = 16.0;
+uniform float scroll_speed = 28.0;
+uniform bool three_color = true;
+
+varying vec2 local_pos;
+
+void vertex() {
+	local_pos = VERTEX;
+}
+
+float band_mask(float p, float period, float center, float aa) {
+	float d = abs(mod(p - center + period * 0.5, period) - period * 0.5);
+	return 1.0 - smoothstep(0.5 - aa, 0.5 + aa, d);
+}
+
+void fragment() {
+	float coordinates = local_pos.x + local_pos.y - TIME * scroll_speed;
+	float p = coordinates / stripe_width;
+	float aa = clamp(fwidth(p) * 0.5, 0.001, 0.25);
+
+	vec3 col = color_cream.rgb;
+	if (three_color) {
+		col = mix(col, color_stripe_a.rgb, band_mask(p, 4.0, 0.5, aa));
+		col = mix(col, color_stripe_b.rgb, band_mask(p, 4.0, 2.5, aa));
+	} else {
+		col = mix(col, color_stripe_a.rgb, band_mask(p, 2.0, 0.5, aa));
+	}
+
+	COLOR = vec4(col, COLOR.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w3q5h"]
+shader = SubResource("Shader_nj241")
+shader_parameter/color_stripe_a = Color(0.76, 0.22, 0.24, 1)
+shader_parameter/color_stripe_b = Color(0.18, 0.31, 0.5, 1)
+shader_parameter/color_cream = Color(0.98, 0.95, 0.89, 1)
+shader_parameter/stripe_width = 16.0
+shader_parameter/scroll_speed = 28.0
+shader_parameter/three_color = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdpey"]
+bg_color = Color(0.9843137, 0.9529412, 0.89411765, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8745098, 0.8117647, 0.7019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhhpc"]
+size = Vector2(223, 375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6pmox"]
+size = Vector2(30, 300)
+
+[node name="Icicles" type="Node2D" unique_id=66057465]
+script = ExtResource("1_nj241")
+
+[node name="TopIcicle" type="StaticBody2D" parent="." unique_id=1045430021]
+position = Vector2(0, -350)
+
+[node name="Border" type="Panel" parent="TopIcicle" unique_id=1972692935]
+clip_children = 1
+offset_left = -125.0
+offset_top = -199.0
+offset_right = 124.0
+offset_bottom = 201.0
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhhpc")
+
+[node name="ColorRect" type="ColorRect" parent="TopIcicle/Border" unique_id=76030494]
+material = SubResource("ShaderMaterial_w3q5h")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+offset_right = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="Panel" parent="TopIcicle" unique_id=520184087]
+offset_left = -122.0
+offset_top = -195.0
+offset_right = 121.0
+offset_bottom = 198.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kdpey")
+
+[node name="MarginContainer" type="MarginContainer" parent="TopIcicle/Body" unique_id=195740669]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 14
+
+[node name="Label" type="Label" parent="TopIcicle/Body/MarginContainer" unique_id=441290486]
+custom_minimum_size = Vector2(238, 160)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.20784314, 0.15686275, 0.17254902, 1)
+theme_override_font_sizes/font_size = 30
+text = "You're really cool! Have a good day."
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopIcicle" unique_id=146604874]
+shape = SubResource("RectangleShape2D_dhhpc")
+
+[node name="BottomIcicle" type="StaticBody2D" parent="." unique_id=1164009214]
+position = Vector2(0, 350)
+
+[node name="Border" type="Panel" parent="BottomIcicle" unique_id=1606418402]
+clip_children = 1
+offset_left = -125.0
+offset_top = -199.0
+offset_right = 124.0
+offset_bottom = 201.0
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhhpc")
+
+[node name="ColorRect" type="ColorRect" parent="BottomIcicle/Border" unique_id=961129442]
+material = SubResource("ShaderMaterial_w3q5h")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+offset_right = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="Panel" parent="BottomIcicle" unique_id=2117967228]
+offset_left = -122.0
+offset_top = -195.0
+offset_right = 121.0
+offset_bottom = 198.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kdpey")
+
+[node name="MarginContainer" type="MarginContainer" parent="BottomIcicle/Body" unique_id=89074661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 3
+
+[node name="Label" type="Label" parent="BottomIcicle/Body/MarginContainer" unique_id=563565154]
+custom_minimum_size = Vector2(238, 160)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.20784314, 0.15686275, 0.17254902, 1)
+theme_override_font_sizes/font_size = 30
+text = "You're really cool! Have a good day."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomIcicle" unique_id=1037096973]
+shape = SubResource("RectangleShape2D_dhhpc")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=561005946]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=1718967173]
+shape = SubResource("RectangleShape2D_6pmox")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
